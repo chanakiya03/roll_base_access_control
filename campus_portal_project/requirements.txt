@@ -1,0 +1,9 @@
+Django>=4.2,<5
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+django-oauth-toolkit
+django-allauth
+django-otp
+django-otp-yubikey
+qrcode

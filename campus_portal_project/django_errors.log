@@ -1,0 +1,2330 @@
+ERROR 2025-12-24 15:58:22,659 log Internal Server Error: /accounts/signup/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 114, in signup_page
+    return render(request, "accounts/signup.html")
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 212, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 302, in get_app
+    raise SocialApp.DoesNotExist()
+allauth.socialaccount.models.SocialApp.DoesNotExist
+ERROR 2025-12-24 15:58:22,669 basehttp "GET /accounts/signup/ HTTP/1.1" 500 121497
+ERROR 2025-12-24 15:58:33,667 log Internal Server Error: /accounts/signup/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 114, in signup_page
+    return render(request, "accounts/signup.html")
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 212, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 302, in get_app
+    raise SocialApp.DoesNotExist()
+allauth.socialaccount.models.SocialApp.DoesNotExist
+ERROR 2025-12-24 15:58:33,678 basehttp "GET /accounts/signup/ HTTP/1.1" 500 121350
+ERROR 2025-12-24 16:01:26,708 log Internal Server Error: /accounts/signup/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: django_site
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 114, in signup_page
+    return render(request, "accounts/signup.html")
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 212, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 295, in get_app
+    apps = self.list_apps(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 240, in list_apps
+    db_apps = SocialApp.objects.on_site(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\models.py", line 35, in on_site
+    site = get_current_site(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\shortcuts.py", line 16, in get_current_site
+    return Site.objects.get_current(request)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\models.py", line 59, in get_current
+    return self._get_site_by_id(site_id)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\models.py", line 30, in _get_site_by_id
+    site = self.get(pk=site_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 635, in get
+    num = len(clone)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 382, in __len__
+    self._fetch_all()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 1886, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
+    )
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\sql\compiler.py", line 1562, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such table: django_site
+ERROR 2025-12-24 16:01:26,728 basehttp "GET /accounts/signup/ HTTP/1.1" 500 210610
+ERROR 2025-12-24 16:01:54,725 log Internal Server Error: /accounts/signup/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: django_site
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 114, in signup_page
+    return render(request, "accounts/signup.html")
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 212, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 295, in get_app
+    apps = self.list_apps(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 240, in list_apps
+    db_apps = SocialApp.objects.on_site(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\models.py", line 35, in on_site
+    site = get_current_site(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\shortcuts.py", line 16, in get_current_site
+    return Site.objects.get_current(request)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\models.py", line 59, in get_current
+    return self._get_site_by_id(site_id)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\models.py", line 30, in _get_site_by_id
+    site = self.get(pk=site_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 635, in get
+    num = len(clone)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 382, in __len__
+    self._fetch_all()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 1886, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
+    )
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\sql\compiler.py", line 1562, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such table: django_site
+ERROR 2025-12-24 16:01:54,736 basehttp "GET /accounts/signup/ HTTP/1.1" 500 210610
+ERROR 2025-12-24 16:02:35,980 log Internal Server Error: /accounts/signup/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: django_site
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 114, in signup_page
+    return render(request, "accounts/signup.html")
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 212, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 295, in get_app
+    apps = self.list_apps(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 240, in list_apps
+    db_apps = SocialApp.objects.on_site(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\models.py", line 35, in on_site
+    site = get_current_site(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\shortcuts.py", line 16, in get_current_site
+    return Site.objects.get_current(request)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\models.py", line 59, in get_current
+    return self._get_site_by_id(site_id)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\models.py", line 30, in _get_site_by_id
+    site = self.get(pk=site_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 635, in get
+    num = len(clone)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 382, in __len__
+    self._fetch_all()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 1886, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
+    )
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\sql\compiler.py", line 1562, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such table: django_site
+ERROR 2025-12-24 16:02:35,994 basehttp "GET /accounts/signup/ HTTP/1.1" 500 210610
+ERROR 2025-12-24 16:04:50,903 log Internal Server Error: /accounts/signup/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: django_site
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 114, in signup_page
+    return render(request, "accounts/signup.html")
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 212, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 295, in get_app
+    apps = self.list_apps(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 240, in list_apps
+    db_apps = SocialApp.objects.on_site(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\models.py", line 35, in on_site
+    site = get_current_site(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\shortcuts.py", line 16, in get_current_site
+    return Site.objects.get_current(request)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\models.py", line 59, in get_current
+    return self._get_site_by_id(site_id)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\models.py", line 30, in _get_site_by_id
+    site = self.get(pk=site_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 635, in get
+    num = len(clone)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 382, in __len__
+    self._fetch_all()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 1886, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
+    )
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\sql\compiler.py", line 1562, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such table: django_site
+ERROR 2025-12-24 16:04:50,929 basehttp "GET /accounts/signup/ HTTP/1.1" 500 210610
+ERROR 2025-12-24 16:04:57,973 log Internal Server Error: /accounts/signup/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: django_site
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 114, in signup_page
+    return render(request, "accounts/signup.html")
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 212, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 295, in get_app
+    apps = self.list_apps(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 240, in list_apps
+    db_apps = SocialApp.objects.on_site(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\models.py", line 35, in on_site
+    site = get_current_site(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\shortcuts.py", line 16, in get_current_site
+    return Site.objects.get_current(request)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\models.py", line 59, in get_current
+    return self._get_site_by_id(site_id)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\sites\models.py", line 30, in _get_site_by_id
+    site = self.get(pk=site_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 635, in get
+    num = len(clone)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 382, in __len__
+    self._fetch_all()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 1886, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
+    )
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\sql\compiler.py", line 1562, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such table: django_site
+ERROR 2025-12-24 16:04:57,984 basehttp "GET /accounts/signup/ HTTP/1.1" 500 210473
+WARNING 2025-12-24 18:16:12,453 log Not Found: /favicon.ico
+WARNING 2025-12-24 18:16:12,457 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-24 18:30:15,004 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:30:15,007 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:30:15,039 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:30:15,042 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:30:20,776 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:30:20,777 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:30:20,801 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:30:20,803 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:30:21,896 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:30:21,899 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:30:22,876 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:30:22,877 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:30:23,677 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:30:23,685 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:30:23,716 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:30:23,719 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:30:24,586 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:30:24,589 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:30:26,788 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:30:26,798 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:30:26,836 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:30:26,840 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:31:31,656 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:31:31,659 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:31:32,938 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:31:32,940 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:20,568 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:20,569 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:21,390 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:21,392 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:21,609 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:21,610 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:29,294 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:29,295 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:29,305 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:29,306 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:30,073 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:30,074 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:33,024 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:33,024 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:38,454 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:38,455 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:38,471 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:38,474 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:40,765 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:40,766 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:45,017 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:45,018 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:45,033 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:45,033 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:46,835 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:46,835 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:46,848 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:46,849 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:40:51,342 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:40:51,343 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:42:13,946 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:42:13,947 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:42:13,960 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:42:13,961 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:42:15,614 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:42:15,616 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:42:33,404 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:42:33,405 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:42:33,422 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:42:33,423 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:42:34,215 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:42:34,217 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:42:34,932 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:42:34,933 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:42:41,718 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:42:41,719 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:42:49,503 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:42:49,504 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:45:57,100 base Session data corrupted
+WARNING 2025-12-24 18:45:57,138 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:45:57,139 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:45:59,036 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:45:59,036 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:46:01,269 base Session data corrupted
+WARNING 2025-12-24 18:47:12,327 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:47:12,328 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:47:12,346 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:47:12,346 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:47:13,382 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:47:13,383 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:47:13,399 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:47:13,400 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:47:15,969 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:47:15,970 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:47:21,402 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:47:21,403 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:47:27,015 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:47:27,016 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:47:29,713 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:47:29,714 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:49:30,377 base Session data corrupted
+WARNING 2025-12-24 18:49:30,428 base Session data corrupted
+WARNING 2025-12-24 18:49:35,099 base Session data corrupted
+WARNING 2025-12-24 18:51:16,816 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:51:16,817 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:51:16,843 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:51:16,844 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:51:17,352 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:51:17,353 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:51:17,363 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:51:17,363 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:51:18,010 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:51:18,010 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:51:18,018 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:51:18,019 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:51:20,343 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:51:20,344 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:51:50,688 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:51:50,688 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+ERROR 2025-12-24 18:52:04,281 log Internal Server Error: /accounts/api/auth/login/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\auth\__init__.py", line 121, in login
+    backend = backend or user.backend
+                         ^^^^^^^^^^^^
+AttributeError: 'User' object has no attribute 'backend'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\views\decorators\csrf.py", line 56, in wrapper_view
+    return view_func(*args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 71, in login_view
+    django_login(request, user)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\auth\__init__.py", line 127, in login
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: You have multiple authentication backends configured and therefore must provide the `backend` argument or set the `backend` attribute on the user.
+ERROR 2025-12-24 18:52:04,284 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 500 112390
+WARNING 2025-12-24 19:01:41,742 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 19:01:41,743 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 19:01:44,184 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 19:01:44,185 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 19:01:44,199 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 19:01:44,201 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 19:01:47,617 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 19:01:47,618 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 19:01:57,850 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 19:01:57,851 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 19:01:57,863 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 19:01:57,864 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 19:02:00,181 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 19:02:00,182 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 19:02:06,743 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 19:02:06,744 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 19:02:06,768 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 19:02:06,770 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 19:02:09,963 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 19:02:09,964 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 19:02:09,978 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 19:02:09,979 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 19:02:14,393 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 19:02:14,394 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:21:15,656 log Too Many Requests: /accounts/api/auth/login/
+WARNING 2025-12-24 18:21:15,659 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 429 35
+WARNING 2025-12-24 18:21:21,488 log Too Many Requests: /accounts/api/auth/login/
+WARNING 2025-12-24 18:21:21,491 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 429 35
+WARNING 2025-12-24 18:21:30,319 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:21:30,321 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:21:34,605 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:21:34,611 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:21:45,356 log Too Many Requests: /accounts/api/auth/login/
+WARNING 2025-12-24 18:21:45,358 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 429 35
+WARNING 2025-12-24 18:22:52,574 log Bad Request: /accounts/api/auth/signup/
+WARNING 2025-12-24 18:22:52,576 basehttp "POST /accounts/api/auth/signup/ HTTP/1.1" 400 104
+WARNING 2025-12-24 18:26:26,014 log Bad Request: /accounts/api/auth/login/
+WARNING 2025-12-24 18:26:26,016 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 400 78
+WARNING 2025-12-24 18:29:43,367 log Too Many Requests: /accounts/api/auth/login/
+WARNING 2025-12-24 18:29:43,369 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 429 35
+WARNING 2025-12-24 18:30:11,083 log Too Many Requests: /accounts/api/auth/login/
+WARNING 2025-12-24 18:30:11,087 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 429 35
+WARNING 2025-12-24 18:30:26,479 log Too Many Requests: /accounts/api/auth/login/
+WARNING 2025-12-24 18:30:26,483 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 429 35
+WARNING 2025-12-24 18:30:32,371 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:30:32,372 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:30:36,447 log Too Many Requests: /accounts/api/auth/login/
+WARNING 2025-12-24 18:30:36,452 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 429 35
+WARNING 2025-12-24 18:53:51,578 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:53:51,580 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:56:36,157 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:56:36,158 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:56:57,315 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:56:57,316 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:58:26,152 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:58:26,154 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 18:58:31,524 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-24 18:58:31,526 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-24 19:22:29,233 log Not Found: /favicon.ico
+WARNING 2025-12-24 19:22:29,235 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-24 19:27:46,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:27:46,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:27:48,038 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:27:48,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:27:50,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:27:50,055 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:27:52,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:27:52,042 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:27:54,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:27:54,048 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:27:56,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:27:56,048 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:27:58,036 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:27:58,037 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:00,052 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:00,055 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:02,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:02,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:04,053 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:04,055 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:06,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:06,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:08,043 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:08,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:10,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:10,044 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:12,049 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:12,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:14,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:14,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:16,052 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:16,056 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:18,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:18,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:20,052 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:20,056 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:22,049 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:22,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:24,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:24,052 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:26,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:26,048 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:28,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:28,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:30,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:30,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:32,045 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:32,047 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:34,043 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:34,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:36,038 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:36,040 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:38,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:38,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:40,043 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:40,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:42,036 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:42,038 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:44,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:44,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:46,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:46,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:48,051 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:48,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:50,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:50,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:52,053 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:52,055 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:54,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:54,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:56,043 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:56,047 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:28:58,043 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:28:58,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:00,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:00,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:02,049 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:02,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:04,045 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:04,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:06,037 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:06,038 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:08,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:08,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:10,045 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:10,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:12,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:12,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:14,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:14,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:16,035 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:16,037 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:18,049 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:18,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:20,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:20,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:22,039 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:22,044 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:24,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:24,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:26,052 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:26,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:28,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:28,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:30,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:30,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:32,045 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:32,048 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:34,055 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:34,058 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:36,051 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:36,055 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:38,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:38,047 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:40,038 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:40,040 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:42,053 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:42,057 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:44,052 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:44,057 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:46,051 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:46,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:48,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:48,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:50,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:50,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:52,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:52,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:54,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:54,044 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:56,045 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:56,047 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:29:58,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:29:58,048 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:30:00,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:30:00,044 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:30:02,043 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:30:02,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:30:04,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:30:04,048 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:30:06,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:30:06,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:30:08,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:30:08,048 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:30:10,040 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:30:10,042 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:30:12,045 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:30:12,047 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:30:14,043 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:30:14,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:30:16,036 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:30:16,039 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:30:18,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:30:18,048 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:30:20,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:30:20,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:30:22,035 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:30:22,037 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:30:51,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:30:51,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:21,089 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:21,091 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:21,341 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:21,342 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:23,345 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:23,346 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:25,344 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:25,345 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:27,345 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:27,349 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:29,341 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:29,343 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:31,342 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:31,349 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:33,341 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:33,342 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:35,339 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:35,341 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:37,343 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:37,345 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:39,341 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:39,343 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:41,344 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:41,346 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:43,344 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:43,345 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:45,342 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:45,343 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:48,049 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:48,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:50,038 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:50,041 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:52,036 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:52,038 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:54,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:54,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:56,037 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:56,041 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:31:58,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:31:58,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:00,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:00,048 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:02,049 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:02,052 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:04,051 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:04,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:06,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:06,052 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:08,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:08,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:10,051 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:10,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:12,043 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:12,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:14,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:14,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:16,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:16,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:18,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:18,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:20,045 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:20,047 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:22,039 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:22,041 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:24,040 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:24,042 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:26,036 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:26,038 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:28,040 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:28,042 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:30,038 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:30,040 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:32,037 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:32,039 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:34,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:34,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:36,036 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:36,038 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:38,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:38,047 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:40,039 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:40,040 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:42,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:42,044 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:44,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:44,044 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:46,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:46,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:48,049 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:48,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:50,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:50,048 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:52,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:52,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:54,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:54,044 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:56,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:56,044 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:32:58,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:32:58,044 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:00,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:00,052 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:02,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:02,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:04,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:04,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:06,034 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:06,036 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:08,035 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:08,037 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:09,794 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:09,795 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:11,337 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:11,338 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:14,039 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:14,041 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:16,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:16,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:18,040 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:18,041 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:20,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:20,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:22,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:22,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:24,045 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:24,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:26,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:26,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:28,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:28,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:30,039 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:30,041 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:32,037 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:32,039 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:34,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:34,044 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:36,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:36,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:38,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:38,048 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:40,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:40,047 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:42,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:42,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:44,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:44,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:46,039 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:46,041 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:48,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:48,044 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:50,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:50,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:52,049 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:52,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:54,043 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:54,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:56,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:56,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:33:58,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:33:58,044 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:00,038 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:00,041 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:02,037 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:02,039 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:04,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:04,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:06,049 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:06,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:08,049 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:08,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:10,053 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:10,058 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:12,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:12,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:14,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:14,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:16,038 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:16,042 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:18,053 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:18,060 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:20,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:20,052 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:22,051 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:22,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:24,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:24,052 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:26,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:26,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:28,045 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:28,047 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:30,040 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:30,042 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:32,038 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:32,039 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:34,038 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:34,040 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:36,037 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:36,038 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:38,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:38,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:40,051 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:40,054 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:42,045 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:42,047 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:44,037 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:44,040 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:46,051 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:46,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:48,052 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:48,054 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:50,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:50,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:52,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:52,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:54,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:54,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:56,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:56,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:34:58,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:34:58,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:00,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:00,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:02,036 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:02,039 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:04,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:04,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:06,038 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:06,039 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:08,049 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:08,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:10,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:10,052 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:12,051 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:12,054 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:14,045 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:14,048 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:16,040 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:16,042 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:18,040 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:18,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:20,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:20,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:22,043 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:22,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:24,036 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:24,037 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:26,037 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:26,039 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:28,045 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:28,047 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:30,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:30,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:32,037 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:32,039 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:34,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:34,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:36,039 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:36,041 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:38,049 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:38,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:40,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:40,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:42,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:42,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:44,043 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:44,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:46,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:46,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:48,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:48,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:50,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:50,048 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:52,043 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:52,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:54,043 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:54,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:56,038 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:56,040 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:35:58,037 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:35:58,038 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:00,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:00,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:02,040 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:02,042 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:04,049 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:04,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:06,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:06,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:08,052 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:08,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:10,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:10,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:12,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:12,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:14,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:14,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:16,041 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:16,043 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:18,050 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:18,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:20,045 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:20,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:22,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:22,052 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:24,049 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:24,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:26,051 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:26,053 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:28,043 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:28,045 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:30,042 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:30,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:32,037 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:32,039 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:34,037 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:34,039 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:34,367 log Not Found: /favicon.ico
+WARNING 2025-12-24 19:36:34,369 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-24 19:36:36,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:36,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:38,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:38,048 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:40,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:40,049 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:42,047 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:42,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:44,048 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:44,051 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:46,046 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:46,050 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:48,040 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:48,042 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:36:50,044 log Too Many Requests: /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/
+WARNING 2025-12-24 19:36:50,046 basehttp "GET /accounts/api/auth/status/74d1c213-a48b-4f09-b2bf-469f7c504a93/ HTTP/1.1" 429 72
+WARNING 2025-12-24 19:50:46,079 log Forbidden: /core/admin/users/
+WARNING 2025-12-24 19:50:46,082 basehttp "GET /core/admin/users/ HTTP/1.1" 403 26
+WARNING 2025-12-25 10:50:13,976 log Not Found: /favicon.ico
+WARNING 2025-12-25 10:50:13,977 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-25 10:50:15,649 log Bad Request: /accounts/api/auth/verify/001c0bcb-521b-47c4-af9a-5175b22ccb0d/approve/
+WARNING 2025-12-25 10:50:15,650 basehttp "GET /accounts/api/auth/verify/001c0bcb-521b-47c4-af9a-5175b22ccb0d/approve/ HTTP/1.1" 400 5662
+WARNING 2025-12-25 10:50:17,170 log Bad Request: /accounts/api/auth/verify/06302488-f9b4-47d1-9afc-e0a1ef13c166/approve/
+WARNING 2025-12-25 10:50:17,172 basehttp "GET /accounts/api/auth/verify/06302488-f9b4-47d1-9afc-e0a1ef13c166/approve/ HTTP/1.1" 400 5662
+WARNING 2025-12-25 10:50:56,657 log Not Found: /favicon.ico
+WARNING 2025-12-25 10:50:56,660 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-25 10:51:14,084 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-25 10:51:14,085 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-25 10:52:02,006 log Not Found: /favicon.ico
+WARNING 2025-12-25 10:52:02,007 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-25 10:56:21,290 log Bad Request: /accounts/api/auth/signup/
+WARNING 2025-12-25 10:56:21,292 basehttp "POST /accounts/api/auth/signup/ HTTP/1.1" 400 70
+ERROR 2025-12-25 11:04:54,440 log Internal Server Error: /accounts/logout-page/
+Traceback (most recent call last):
+  File "C:\Third party app\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Third party app\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such column: accounts_user.subject
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Third party app\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Third party app\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 216, in logout_page
+    logout(request)
+    ~~~~~~^^^^^^^^^
+  File "C:\Third party app\Lib\site-packages\django\contrib\auth\__init__.py", line 155, in logout
+    if not getattr(user, "is_authenticated", True):
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Third party app\Lib\site-packages\django\utils\functional.py", line 266, in inner
+    self._setup()
+    ~~~~~~~~~~~^^
+  File "C:\Third party app\Lib\site-packages\django\utils\functional.py", line 419, in _setup
+    self._wrapped = self._setupfunc()
+                    ~~~~~~~~~~~~~~~^^
+  File "C:\Third party app\Lib\site-packages\django_otp\middleware.py", line 41, in _verify_user
+    user.otp_device = None
+    ^^^^^^^^^^^^^^^
+  File "C:\Third party app\Lib\site-packages\django\utils\functional.py", line 310, in __setattr__
+    self._setup()
+    ~~~~~~~~~~~^^
+  File "C:\Third party app\Lib\site-packages\django\utils\functional.py", line 419, in _setup
+    self._wrapped = self._setupfunc()
+                    ~~~~~~~~~~~~~~~^^
+  File "C:\Third party app\Lib\site-packages\django\contrib\auth\middleware.py", line 25, in <lambda>
+    request.user = SimpleLazyObject(lambda: get_user(request))
+                                            ~~~~~~~~^^^^^^^^^
+  File "C:\Third party app\Lib\site-packages\django\contrib\auth\middleware.py", line 11, in get_user
+    request._cached_user = auth.get_user(request)
+                           ~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Third party app\Lib\site-packages\django\contrib\auth\__init__.py", line 198, in get_user
+    user = backend.get_user(user_id)
+  File "C:\Third party app\Lib\site-packages\django\contrib\auth\backends.py", line 161, in get_user
+    user = UserModel._default_manager.get(pk=user_id)
+  File "C:\Third party app\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Third party app\Lib\site-packages\django\db\models\query.py", line 635, in get
+    num = len(clone)
+  File "C:\Third party app\Lib\site-packages\django\db\models\query.py", line 382, in __len__
+    self._fetch_all()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Third party app\Lib\site-packages\django\db\models\query.py", line 1886, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Third party app\Lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
+    )
+  File "C:\Third party app\Lib\site-packages\django\db\models\sql\compiler.py", line 1562, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Third party app\Lib\site-packages\django\db\backends\utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Third party app\Lib\site-packages\django\db\backends\utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Third party app\Lib\site-packages\django\db\backends\utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Third party app\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Third party app\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Third party app\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Third party app\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such column: accounts_user.subject
+ERROR 2025-12-25 11:04:54,470 basehttp "GET /accounts/logout-page/ HTTP/1.1" 500 186516
+WARNING 2025-12-25 11:15:49,137 log Bad Request: /accounts/api/auth/signup/
+WARNING 2025-12-25 11:15:49,138 basehttp "POST /accounts/api/auth/signup/ HTTP/1.1" 400 83
+ERROR 2025-12-25 11:28:34,318 log Internal Server Error: /accounts/api/auth/login/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such column: accounts_user.role
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\views\decorators\csrf.py", line 56, in wrapper_view
+    return view_func(*args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 71, in login_view
+    if not serializer.is_valid():
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\serializers.py", line 447, in run_validation
+    value = self.validate(value)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\serializers.py", line 79, in validate
+    user = User.objects.get(register_id=register_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 635, in get
+    num = len(clone)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 382, in __len__
+    self._fetch_all()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 1886, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
+    )
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\sql\compiler.py", line 1562, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such column: accounts_user.role
+ERROR 2025-12-25 11:28:34,328 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 500 193005
+ERROR 2025-12-25 11:28:52,036 log Internal Server Error: /accounts/api/auth/login/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such column: accounts_user.role
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\views\decorators\csrf.py", line 56, in wrapper_view
+    return view_func(*args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 71, in login_view
+    if not serializer.is_valid():
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\serializers.py", line 447, in run_validation
+    value = self.validate(value)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\serializers.py", line 79, in validate
+    user = User.objects.get(register_id=register_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 635, in get
+    num = len(clone)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 382, in __len__
+    self._fetch_all()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 1886, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
+    )
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\sql\compiler.py", line 1562, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such column: accounts_user.role
+ERROR 2025-12-25 11:28:52,047 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 500 193005
+ERROR 2025-12-25 11:29:30,860 log Internal Server Error: /accounts/api/auth/login/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such column: accounts_user.role
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\views\decorators\csrf.py", line 56, in wrapper_view
+    return view_func(*args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 71, in login_view
+    if not serializer.is_valid():
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\serializers.py", line 447, in run_validation
+    value = self.validate(value)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\serializers.py", line 79, in validate
+    user = User.objects.get(register_id=register_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 635, in get
+    num = len(clone)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 382, in __len__
+    self._fetch_all()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 1886, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
+    )
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\sql\compiler.py", line 1562, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such column: accounts_user.role
+ERROR 2025-12-25 11:29:30,882 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 500 193005
+ERROR 2025-12-25 11:30:17,833 log Internal Server Error: /accounts/api/auth/signup/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: table accounts_user has no column named role
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\views\decorators\csrf.py", line 56, in wrapper_view
+    return view_func(*args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 45, in signup_view
+    user = serializer.save()
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\serializers.py", line 210, in save
+    self.instance = self.create(validated_data)
+                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\serializers.py", line 61, in create
+    user.save()
+    ~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\models.py", line 43, in save
+    super().save(*args, **kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\auth\base_user.py", line 76, in save
+    super().save(*args, **kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\base.py", line 814, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\base.py", line 877, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\base.py", line 1020, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, fields, returning_fields, raw
+    )
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\base.py", line 1061, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 1810, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\sql\compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: table accounts_user has no column named role
+ERROR 2025-12-25 11:30:17,839 basehttp "POST /accounts/api/auth/signup/ HTTP/1.1" 500 208007
+WARNING 2025-12-25 11:30:17,905 log Bad Request: /accounts/api/auth/signup/
+WARNING 2025-12-25 11:30:17,905 basehttp "POST /accounts/api/auth/signup/ HTTP/1.1" 400 77
+ERROR 2025-12-25 11:30:54,082 log Internal Server Error: /accounts/api/auth/login/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such column: accounts_user.role
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\views\decorators\csrf.py", line 56, in wrapper_view
+    return view_func(*args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 71, in login_view
+    if not serializer.is_valid():
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\serializers.py", line 447, in run_validation
+    value = self.validate(value)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\serializers.py", line 79, in validate
+    user = User.objects.get(register_id=register_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 635, in get
+    num = len(clone)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 382, in __len__
+    self._fetch_all()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 1886, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 93, in __iter__
+    results = compiler.execute_sql(
+        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
+    )
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\sql\compiler.py", line 1562, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such column: accounts_user.role
+ERROR 2025-12-25 11:30:54,094 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 500 193005
+WARNING 2025-12-25 11:31:13,675 log Bad Request: /accounts/api/auth/signup/
+WARNING 2025-12-25 11:31:13,676 basehttp "POST /accounts/api/auth/signup/ HTTP/1.1" 400 77
+WARNING 2025-12-25 11:31:36,542 log Bad Request: /accounts/api/auth/signup/
+WARNING 2025-12-25 11:31:36,543 basehttp "POST /accounts/api/auth/signup/ HTTP/1.1" 400 77
+WARNING 2025-12-25 11:48:31,167 log Not Found: /favicon.ico
+WARNING 2025-12-25 11:48:31,170 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-25 12:05:11,048 log Not Found: /about/
+WARNING 2025-12-25 12:05:11,051 basehttp "GET /about/ HTTP/1.1" 404 2623
+WARNING 2025-12-25 12:05:20,183 log Not Found: /admissions/
+WARNING 2025-12-25 12:05:20,187 basehttp "GET /admissions/ HTTP/1.1" 404 2638
+WARNING 2025-12-25 12:05:23,807 log Not Found: /academics/
+WARNING 2025-12-25 12:05:23,809 basehttp "GET /academics/ HTTP/1.1" 404 2635
+WARNING 2025-12-25 12:08:23,224 log Not Found: /admissions/
+WARNING 2025-12-25 12:08:23,230 basehttp "GET /admissions/ HTTP/1.1" 404 2638
+WARNING 2025-12-25 12:08:27,712 log Not Found: /academics/
+WARNING 2025-12-25 12:08:27,714 basehttp "GET /academics/ HTTP/1.1" 404 2635
+WARNING 2025-12-25 12:09:05,807 log Not Found: /about/
+WARNING 2025-12-25 12:09:05,811 basehttp "GET /about/ HTTP/1.1" 404 2623
+WARNING 2025-12-25 17:14:09,501 log Not Found: /favicon.ico
+WARNING 2025-12-25 17:14:09,503 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-25 17:20:09,163 log Bad Request: /accounts/api/auth/login/
+WARNING 2025-12-25 17:20:09,167 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 400 78
+WARNING 2025-12-25 17:23:01,966 log Not Found: /favicon.ico
+WARNING 2025-12-25 17:23:01,968 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-25 17:26:17,097 log Bad Request: /accounts/api/auth/signup/
+WARNING 2025-12-25 17:26:17,099 basehttp "POST /accounts/api/auth/signup/ HTTP/1.1" 400 70
+WARNING 2025-12-25 17:26:18,924 log Bad Request: /accounts/api/auth/signup/
+WARNING 2025-12-25 17:26:18,926 basehttp "POST /accounts/api/auth/signup/ HTTP/1.1" 400 70
+WARNING 2025-12-25 17:30:50,311 log Bad Request: /accounts/api/auth/verify/34e96540-1434-4101-b18f-8d7f01137ca5/approve/
+WARNING 2025-12-25 17:30:50,316 basehttp "GET /accounts/api/auth/verify/34e96540-1434-4101-b18f-8d7f01137ca5/approve/ HTTP/1.1" 400 5617
+WARNING 2025-12-25 17:30:55,163 log Bad Request: /accounts/api/auth/verify/34e96540-1434-4101-b18f-8d7f01137ca5/approve/
+WARNING 2025-12-25 17:30:55,165 basehttp "GET /accounts/api/auth/verify/34e96540-1434-4101-b18f-8d7f01137ca5/approve/ HTTP/1.1" 400 5617
+WARNING 2025-12-25 17:30:57,757 log Bad Request: /accounts/api/auth/verify/34e96540-1434-4101-b18f-8d7f01137ca5/approve/
+WARNING 2025-12-25 17:30:57,760 basehttp "GET /accounts/api/auth/verify/34e96540-1434-4101-b18f-8d7f01137ca5/approve/?format=json HTTP/1.1" 400 27
+WARNING 2025-12-25 17:31:17,893 log Bad Request: /accounts/api/auth/verify/34e96540-1434-4101-b18f-8d7f01137ca5/block/
+WARNING 2025-12-25 17:31:17,894 basehttp "GET /accounts/api/auth/verify/34e96540-1434-4101-b18f-8d7f01137ca5/block/ HTTP/1.1" 400 5605
+WARNING 2025-12-25 17:31:48,443 log Bad Request: /accounts/api/auth/login/
+WARNING 2025-12-25 17:31:48,446 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 400 78
+WARNING 2025-12-25 17:32:50,121 log Bad Request: /accounts/api/auth/login/
+WARNING 2025-12-25 17:32:50,124 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 400 78
+WARNING 2025-12-25 17:32:58,876 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-25 17:32:58,879 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-25 17:33:08,541 log Bad Request: /accounts/api/auth/login/
+WARNING 2025-12-25 17:33:08,542 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 400 78
+WARNING 2025-12-25 17:33:33,754 log Bad Request: /accounts/api/auth/login/
+WARNING 2025-12-25 17:33:33,757 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 400 78
+WARNING 2025-12-25 17:33:44,530 log Bad Request: /accounts/api/auth/login/
+WARNING 2025-12-25 17:33:44,531 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 400 78
+WARNING 2025-12-25 17:34:35,965 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-25 17:34:35,967 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-25 17:35:13,956 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-25 17:35:13,958 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-25 17:35:56,175 log Not Found: /.well-known/appspecific/com.chrome.devtools.json
+WARNING 2025-12-25 17:35:56,177 basehttp "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2749
+WARNING 2025-12-25 17:44:37,302 log Bad Request: /accounts/api/auth/login/
+WARNING 2025-12-25 17:44:37,307 basehttp "POST /accounts/api/auth/login/ HTTP/1.1" 400 78
+WARNING 2025-12-25 17:49:59,903 log Not Found: /accounts/api/auth/verify/3384e87d-cc6f-4bfe-92f7-aa9f51600397/approve/
+WARNING 2025-12-25 17:49:59,905 basehttp "GET /accounts/api/auth/verify/3384e87d-cc6f-4bfe-92f7-aa9f51600397/approve/ HTTP/1.1" 404 5659
+WARNING 2025-12-25 17:51:51,249 log Bad Request: /core/admin/users/create/
+WARNING 2025-12-25 17:51:51,251 basehttp "POST /core/admin/users/create/ HTTP/1.1" 400 32
+WARNING 2025-12-25 18:00:47,769 log Forbidden: /core/admin/users/
+WARNING 2025-12-25 18:00:47,771 basehttp "GET /core/admin/users/ HTTP/1.1" 403 26
+WARNING 2025-12-26 09:32:00,605 log Not Found: /favicon.ico
+WARNING 2025-12-26 09:32:00,606 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-26 09:37:05,717 log Not Found: /favicon.ico
+WARNING 2025-12-26 09:37:05,719 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-26 12:14:46,082 log Not Found: /favicon.ico
+WARNING 2025-12-26 12:14:46,084 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-26 12:15:55,690 log Not Found: /favicon.ico
+WARNING 2025-12-26 12:15:55,692 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-26 12:26:26,035 log Not Found: /core/api/staff/schedule/today/
+WARNING 2025-12-26 12:26:26,041 basehttp "GET /core/api/staff/schedule/today/ HTTP/1.1" 404 6345
+WARNING 2025-12-26 12:26:52,582 log Not Found: /core/api/staff/schedule/today/
+WARNING 2025-12-26 12:26:52,590 basehttp "GET /core/api/staff/schedule/today/ HTTP/1.1" 404 6345
+WARNING 2025-12-26 12:57:06,631 log Bad Request: /accounts/api/auth/signup/
+WARNING 2025-12-26 12:57:06,634 basehttp "POST /accounts/api/auth/signup/ HTTP/1.1" 400 63
+WARNING 2025-12-26 13:03:31,807 log Bad Request: /accounts/api/auth/verify/9ca73820-a235-4118-86f2-c00e7cfdfdee/approve/
+WARNING 2025-12-26 13:03:31,808 basehttp "GET /accounts/api/auth/verify/9ca73820-a235-4118-86f2-c00e7cfdfdee/approve/ HTTP/1.1" 400 5617
+WARNING 2025-12-26 22:25:22,557 log Not Found: /favicon.ico
+WARNING 2025-12-26 22:25:22,559 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-26 22:25:42,816 log Bad Request: /accounts/api/auth/verify/daeb8f7b-4e46-4311-8a49-18d04b9a360e/approve/
+WARNING 2025-12-26 22:25:42,817 basehttp "GET /accounts/api/auth/verify/daeb8f7b-4e46-4311-8a49-18d04b9a360e/approve/ HTTP/1.1" 400 5665
+WARNING 2025-12-26 22:25:54,570 log Not Found: /favicon.ico
+WARNING 2025-12-26 22:25:54,576 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-27 08:55:15,692 log Not Found: /favicon.ico
+WARNING 2025-12-27 08:55:15,693 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-27 08:55:39,287 log Not Found: /favicon.ico
+WARNING 2025-12-27 08:55:39,291 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-27 09:12:59,346 log Not Found: /core/api/staff/schedule/today/
+WARNING 2025-12-27 09:12:59,347 basehttp "GET /core/api/staff/schedule/today/ HTTP/1.1" 404 6345
+ERROR 2025-12-27 09:41:48,565 log Internal Server Error: /accounts/login/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 214, in login_page
+    return render(request, "accounts/login.html")
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 212, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 299, in get_app
+    raise MultipleObjectsReturned
+django.core.exceptions.MultipleObjectsReturned
+ERROR 2025-12-27 09:41:48,578 basehttp "GET /accounts/login/ HTTP/1.1" 500 125698
+ERROR 2025-12-27 09:41:51,210 log Internal Server Error: /accounts/login/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 214, in login_page
+    return render(request, "accounts/login.html")
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 212, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 299, in get_app
+    raise MultipleObjectsReturned
+django.core.exceptions.MultipleObjectsReturned
+ERROR 2025-12-27 09:41:51,217 basehttp "GET /accounts/login/?next=/core/hod/dashboard/ HTTP/1.1" 500 126173
+ERROR 2025-12-27 09:41:52,831 log Internal Server Error: /accounts/login/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 214, in login_page
+    return render(request, "accounts/login.html")
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 212, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 299, in get_app
+    raise MultipleObjectsReturned
+django.core.exceptions.MultipleObjectsReturned
+ERROR 2025-12-27 09:41:52,838 basehttp "GET /accounts/login/?next=/core/hod/dashboard/ HTTP/1.1" 500 126310
+WARNING 2025-12-27 09:42:41,915 log Not Found: /favicon.ico
+WARNING 2025-12-27 09:42:41,917 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+WARNING 2025-12-27 09:42:54,959 log Not Found: /favicon.ico
+WARNING 2025-12-27 09:42:54,961 basehttp "GET /favicon.ico HTTP/1.1" 404 2638
+ERROR 2025-12-27 09:43:57,278 log Internal Server Error: /core/admin/users/update/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: accounts_user.email
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\views\decorators\csrf.py", line 56, in wrapper_view
+    return view_func(*args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\core\views.py", line 251, in update_user
+    user.save()
+    ~~~~~~~~~^^
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\models.py", line 43, in save
+    super().save(*args, **kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\contrib\auth\base_user.py", line 76, in save
+    super().save(*args, **kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\base.py", line 814, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\base.py", line 877, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\base.py", line 990, in _save_table
+    updated = self._do_update(
+        base_qs, using, pk_val, values, update_fields, forced_update
+    )
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\base.py", line 1054, in _do_update
+    return filtered._update(values) > 0
+           ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\query.py", line 1233, in _update
+    return query.get_compiler(self.db).execute_sql(CURSOR)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\sql\compiler.py", line 1984, in execute_sql
+    cursor = super().execute_sql(result_type)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\models\sql\compiler.py", line 1562, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\db\backends\sqlite3\base.py", line 328, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: accounts_user.email
+ERROR 2025-12-27 09:43:57,303 basehttp "POST /core/admin/users/update/ HTTP/1.1" 500 202256
+ERROR 2025-12-27 09:44:23,734 log Internal Server Error: /accounts/login/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 214, in login_page
+    return render(request, "accounts/login.html")
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 212, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 299, in get_app
+    raise MultipleObjectsReturned
+django.core.exceptions.MultipleObjectsReturned
+ERROR 2025-12-27 09:44:23,743 basehttp "GET /accounts/login/ HTTP/1.1" 500 125112
+ERROR 2025-12-27 09:44:25,844 log Internal Server Error: /accounts/login/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 214, in login_page
+    return render(request, "accounts/login.html")
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 212, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 299, in get_app
+    raise MultipleObjectsReturned
+django.core.exceptions.MultipleObjectsReturned
+ERROR 2025-12-27 09:44:25,851 basehttp "GET /accounts/login/ HTTP/1.1" 500 125249
+ERROR 2025-12-27 09:44:46,006 log Internal Server Error: /accounts/login/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 214, in login_page
+    return render(request, "accounts/login.html")
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 212, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 299, in get_app
+    raise MultipleObjectsReturned
+django.core.exceptions.MultipleObjectsReturned
+ERROR 2025-12-27 09:44:46,013 basehttp "GET /accounts/login/ HTTP/1.1" 500 125249
+ERROR 2025-12-27 09:45:06,253 log Internal Server Error: /accounts/login/
+Traceback (most recent call last):
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\RBCS\campus_portal_full_code\campus_portal_project\accounts\views.py", line 214, in login_page
+    return render(request, "accounts/login.html")
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 212, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+  File "D:\RBCS\campus_portal_full_code\env\Lib\site-packages\allauth\socialaccount\adapter.py", line 299, in get_app
+    raise MultipleObjectsReturned
+django.core.exceptions.MultipleObjectsReturned
+ERROR 2025-12-27 09:45:06,268 basehttp "GET /accounts/login/ HTTP/1.1" 500 125425
+WARNING 2025-12-27 09:50:18,963 log Bad Request: /accounts/api/auth/verify/a9711b8b-20b8-4534-afe1-b8b34f419924/approve/
+WARNING 2025-12-27 09:50:18,964 basehttp "GET /accounts/api/auth/verify/a9711b8b-20b8-4534-afe1-b8b34f419924/approve/ HTTP/1.1" 400 5617
+WARNING 2025-12-27 09:50:53,255 log Bad Request: /accounts/api/auth/verify/a9711b8b-20b8-4534-afe1-b8b34f419924/approve/
+WARNING 2025-12-27 09:50:53,258 basehttp "GET /accounts/api/auth/verify/a9711b8b-20b8-4534-afe1-b8b34f419924/approve/ HTTP/1.1" 400 5617
+WARNING 2025-12-27 09:52:17,179 log Not Found: /core/api/staff/schedule/today/
+WARNING 2025-12-27 09:52:17,183 basehttp "GET /core/api/staff/schedule/today/ HTTP/1.1" 404 6345
+WARNING 2025-12-27 11:02:03,687 log Bad Request: /accounts/api/auth/verify/659c3377-f416-49ec-803a-d8b7413adfed/approve/
+WARNING 2025-12-27 11:02:03,689 basehttp "GET /accounts/api/auth/verify/659c3377-f416-49ec-803a-d8b7413adfed/approve/ HTTP/1.1" 400 5617
+WARNING 2025-12-27 11:18:40,063 log Bad Request: /accounts/api/auth/signup/
+WARNING 2025-12-27 11:18:40,065 basehttp "POST /accounts/api/auth/signup/ HTTP/1.1" 400 63

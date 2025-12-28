@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus University | Pro</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        surface: '#f5f5f7', // Apple light gray background
+                        dark: '#1d1d1f',    // Apple text black
+                        accent: '#0066cc',  // Apple link blue (classic) or maybe a refined orange if we want to keep Nexus identity. Let's stick to Nexus Orange but refined.
+                        nexusOrange: '#F56300',
+                        muted: '#86868b',
+                    },
+                    boxShadow: {
+                        'glass': '0 4px 30px rgba(0, 0, 0, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar Glassmorphism */
+        .nav-glass {
+            background: rgba(251, 251, 253, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Ambient Background Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            z-index: -1;
+            animation: floatOrb 20s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            top: -10%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #a1c4fd 0%, #c2e9fb 100%);
+        }
+
+        .orb-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #fbc2eb 0%, #a6c1ee 100%);
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(30px, 50px);
+            }
+        }
+
+        /* ================= APPLE-STYLE ANIMATIONS ================= */
+
+        /* Text Reveal: Slide up + Fade in + Unblur */
+        .anim-text-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            filter: blur(10px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1), filter 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .anim-text-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        /* Slide Left Reveal */
+        .anim-slide-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            filter: blur(10px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1), filter 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .anim-slide-left.active {
+            opacity: 1;
+            transform: translateX(0);
+            filter: blur(0);
+        }
+
+        /* Slide Right Reveal */
+        .anim-slide-right {
+            opacity: 0;
+            transform: translateX(50px);
+            filter: blur(10px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1), filter 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .anim-slide-right.active {
+            opacity: 1;
+            transform: translateX(0);
+            filter: blur(0);
+        }
+
+        /* Image Reveal: Scale down + Fade in */
+        .anim-image-reveal {
+            opacity: 0;
+            transform: scale(1.08);
+            /* Start slightly zoomed in */
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .anim-image-reveal.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* gentle float for parallax layers (subtle, infinite motion) */
+        @keyframes floatSlow {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        .parallax-layer.float {
+            animation: floatSlow 10s ease-in-out infinite;
+        }
+
+        /* 3D Tilt Effect */
+        .tilt-card {
+            transition: transform 0.1s ease-out;
+            /* Super fast for mouse follow, overridden by hover-out */
+            will-change: transform;
+            transform-style: preserve-3d;
+        }
+
+        /* Staggered Children (for grids/lists) */
+        .stagger-child {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .stagger-child.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Standard Delays */
+        .delay-100 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-200 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-300 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-400 {
+            transition-delay: 0.4s;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: #0071e3;
+            color: white;
+            border-radius: 980px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            background: #0077ed;
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 113, 227, 0.4);
+        }
+
+        /* Button Shine Effect */
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-primary:hover::after {
+            left: 100%;
+        }
+
+        .btn-text {
+            color: #0066cc;
+            transition: all 0.2s;
+        }
+
+        .btn-text:hover {
+            text-decoration: underline;
+        }
+
+        /* Nav Link Underline Animation */
+        .nav-item {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #1d1d1f;
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+
+        .nav-item:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* Typography Gradients */
+        .hero-text {
+            background: linear-gradient(135deg, #1d1d1f 0%, #434344 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Motion / Accessibility */
+        :root {
+            --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --motion-fast: 180ms;
+            --motion-medium: 320ms;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Parallax layers (scroll + pointer) */
+        .parallax-layer {
+            position: relative;
+            transform-origin: center;
+            transition: transform var(--motion-medium) var(--motion-ease);
+            will-change: transform;
+        }
+
+        .parallax-overlay {
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.03));
+            mix-blend-mode: overlay;
+        }
+
+        /* Improved text reveal timing + stagger util */
+        .reveal-children .stagger-child {
+            transition-delay: 0s;
+        }
+
+        .reveal-children .stagger-child.active {
+            transition: transform 520ms var(--motion-ease), opacity 520ms var(--motion-ease);
+        }
+
+        /* Hover micro-interactions */
+        .btn-primary {
+            transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 14px 36px rgba(2, 6, 23, 0.12);
+        }
+
+        .nav-item {
+            transition: color var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease);
+        }
+
+        .nav-item:hover {
+            transform: translateY(-2px);
+            color: #000;
+        }
+
+        /* Tilt card smoothing */
+        .tilt-card {
+            transition: transform 360ms var(--motion-ease);
+            will-change: transform;
+        }
+
+        /* Logo reveal (mark -> name) */
+        .site-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            overflow: visible;
+        }
+
+        .logo-mark {
+            display: inline-flex;
+            width: 22px;
+            height: 22px;
+            transform: scale(.7) rotate(-8deg) translateY(2px);
+            opacity: 0;
+            transition: transform 560ms var(--motion-ease), opacity 420ms var(--motion-ease);
+        }
+
+        .site-logo.animate .logo-mark {
+            transform: scale(1) rotate(0) translateY(0);
+            opacity: 1;
+        }
+
+        .logo-name {
+            display: inline-block;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(6px);
+            letter-spacing: 6px;
+            transition: opacity 560ms var(--motion-ease), transform 560ms var(--motion-ease), letter-spacing 560ms var(--motion-ease);
+            white-space: nowrap;
+        }
+
+        .site-logo.animate .logo-name {
+            opacity: 1;
+            transform: translateY(0);
+            letter-spacing: 0.2px;
+        }
+
+        /* Respect reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+
+            .site-logo,
+            .logo-mark,
+            .logo-name {
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+        }
+
+        /* Splash video styling (optional) */
+        .splash-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 420ms var(--motion-ease);
+            pointer-events: none;
+            will-change: opacity;
+            z-index: -1;
+            /* sit behind splash content */
+        }
+
+        .splash-overlay.play .splash-video {
+            opacity: 1;
+        }
+
+        /* when hiding overlay ensure video fades cleanly */
+        .splash-overlay.hide .splash-video {
+            opacity: 0;
+        }
+
+        /* Intro logo overlay (centered opening animation) */
+        .intro-logo-overlay {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(245,245,247,0.9);
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .intro-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 28px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.85);
+            box-shadow: 0 18px 50px rgba(2,6,23,0.12);
+            transform-origin: center;
+            opacity: 0;
+            transform: scale(0.9);
+            will-change: transform, opacity;
+        }
+
+        @keyframes introLogoAnim {
+            0% { opacity: 0; transform: scale(0.88); }
+            20% { opacity: 1; transform: scale(1); }
+            70% { opacity: 1; transform: scale(1.06); }
+            100% { opacity: 0; transform: scale(0.6) translateY(-28px); }
+        }
+
+        .intro-logo.play {
+            animation: introLogoAnim 900ms cubic-bezier(0.2,0.9,0.25,1) forwards;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Ambient Background -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- MOVED: Splash overlay animation (logo reveal like your recording) -->
+    <div class="splash-overlay" aria-hidden="false" id="splashOverlay" role="region" aria-label="Opening animation">
+        <div class="splash-inner">
+            <div class="splash-logo" aria-hidden="true">
+                <svg class="splash-mark" viewBox="0 0 24 24" fill="currentColor" width="64" height="64">
+                    <path d="M12 2L1 21h22L12 2zm0 3.516L20.297 19H3.703L12 5.516z" />
+                </svg>
+            </div>
+
+            <!-- Optional: set video.dataset.src in the script to point to your MP4 or add src attribute here -->
+            <video class="splash-video" id="splashVideo" muted playsinline crossorigin="anonymous"></video>
+
+            <div class="splash-title" id="splashTitle">Nexus University</div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="fixed top-0 w-full z-50 nav-glass transition-all duration-300">
+        <div class="max-w-[980px] mx-auto flex justify-between items-center h-12 px-6 lg:px-0">
+            <a href="#" class="text-lg font-semibold tracking-tight text-dark flex items-center gap-2">
+                <!-- site logo wrapper for reveal -->
+                <span class="site-logo" aria-label="Nexus University logo">
+                    <span class="logo-mark" aria-hidden="true">
+                        <!-- existing svg mark -->
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L1 21h22L12 2zm0 3.516L20.297 19H3.703L12 5.516z" />
+                        </svg>
+                    </span>
+                    <span class="logo-name">Nexus University</span>
+                </span>
+            </a>
+
+            <nav class="hidden md:flex space-x-8 text-xs font-medium text-dark/80 tracking-wide">
+                <a href="/" class="nav-item hover:text-dark transition-colors">Home</a>
+                <a href="about/" class="nav-item hover:text-dark transition-colors">About</a>
+                <a href="admissions/" class="nav-item hover:text-dark transition-colors">Admissions</a>
+                <a href="academics/" class="nav-item hover:text-dark transition-colors">Academics</a>
+                <a href="departments/" class="nav-item hover:text-dark transition-colors">Departments</a>
+                <a href="campus/" class="nav-item hover:text-dark transition-colors">Campus</a>
+                <a href="contact/" class="nav-item hover:text-dark transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                {% if user.is_authenticated %}
+                <a href="/core/dashboard/"
+                    class="nav-item text-xs text-dark/80 hover:text-dark transition-colors">Dashboard</a>
+                <a href="/accounts/logout-page/"
+                    class="bg-dark text-white text-xs px-3 py-1 rounded-full hover:bg-black transition-colors hover:scale-105 transform duration-200">Logout</a>
+                {% else %}
+                <a href="/accounts/login/"
+                    class="nav-item text-xs text-dark/80 hover:text-dark transition-colors">Login</a>
+                <a href="/accounts/signup/"
+                    class="bg-dark text-white text-xs px-3 py-1 rounded-full hover:bg-black transition-colors hover:scale-105 transform duration-200">Apply</a>
+                {% endif %}
+            </div>
+
+
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="pt-32 pb-20 text-center px-6">
+        <div class="max-w-[980px] mx-auto">
+            <h1 class="text-6xl md:text-7xl font-semibold tracking-tight hero-text mb-4 anim-slide-left">
+                Nexus University.
+            </h1>
+            <p class="text-2xl md:text-3xl font-medium text-dark mb-4 anim-text-reveal delay-100">
+                Pro-level education. For everyone.
+            </p>
+            <p class="text-lg text-muted max-w-2xl mx-auto mb-8 font-normal leading-relaxed anim-text-reveal delay-200">
+                Experience the most advanced learning ecosystem. Powered by innovation, designed for the future leader
+                in you.
+            </p>
+
+            <div class="flex justify-center gap-6 mb-16 anim-text-reveal delay-300">
+                <a href="#" class="btn-primary px-6 py-2 text-base font-normal">Apply Now</a>
+                <a href="#" class="btn-text text-base mt-2">Learn more ></a>
+            </div>
+
+            <div class="relative w-full max-w-5xl mx-auto rounded-3xl overflow-hidden shadow-2xl anim-image-reveal delay-200 tilt-card"
+                data-parallax>
+                <!-- parallax layer wraps the hero image -->
+                        <div class="parallax-layer float" data-depth="0.16">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2400&q=80"
+                        alt="Campus Hero" class="w-full h-auto object-cover">
+                </div>
+                <div class="parallax-overlay" aria-hidden="true"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENTO GRID FEATURES -->
+    <section class="py-24 bg-white">
+        <div class="max-w-[980px] mx-auto px-6">
+            <h2 class="text-4xl font-semibold text-center mb-16 anim-slide-right">Why Nexus is different.</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Large Card -->
+                <div
+                    class="col-span-1 md:col-span-2 bg-surface rounded-3xl p-10 h-[500px] flex flex-col justify-between overflow-hidden relative group anim-image-reveal delay-100 tilt-card">
+                    <div class="relative z-10">
+                        <p class="text-sm font-semibold text-muted uppercase tracking-wide mb-2">Innovation</p>
+                        <h3 class="text-4xl font-semibold text-dark mb-4">Smart Campus.</h3>
+                        <p class="text-lg text-muted max-w-md">Fully integrated digital infrastructure for seamless
+                            learning.</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        class="absolute bottom-0 right-0 w-3/4 shadow-xl rounded-tl-xl transform group-hover:scale-105 transition-transform duration-500">
+                </div>
+
+                <!-- Small Card 1 -->
+                <div
+                    class="bg-surface rounded-3xl p-8 h-[500px] flex flex-col relative overflow-hidden group anim-image-reveal delay-200 tilt-card">
+                    <div class="relative z-10">
+                        <p class="text-sm font-semibold text-muted uppercase tracking-wide mb-2">Research</p>
+                        <h3 class="text-3xl font-semibold text-dark">R&D Labs.</h3>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center pt-20">
+                        <span
+                            class="text-9xl font-bold text-black/5 group-hover:text-black/10 transition-colors duration-500">R&D</span>
+                    </div>
+                    <div class="mt-auto relative z-10 text-right">
+                        <a href="#" class="btn-text text-sm">See projects ></a>
+                    </div>
+                </div>
+
+                <!-- Small Card 2 -->
+                <div
+                    class="bg-black text-white rounded-3xl p-8 h-[500px] flex flex-col relative overflow-hidden group anim-image-reveal delay-300 tilt-card">
+                    <div class="relative z-10">
+                        <p class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-2">Careers</p>
+                        <h3 class="text-3xl font-semibold text-white">Placement.</h3>
+                        <p class="text-gray-400 mt-2">Top global companies.</p>
+                    </div>
+                    <div class="absolute bottom-10 left-0 right-0 flex justify-center space-x-2 opacity-50">
+                        <div class="w-12 h-12 bg-white/20 rounded-full"></div>
+                        <div class="w-12 h-12 bg-white/20 rounded-full"></div>
+                        <div class="w-12 h-12 bg-white/20 rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Medium Card -->
+                <div
+                    class="col-span-1 md:col-span-2 bg-surface rounded-3xl p-10 h-[400px] flex flex-row items-center justify-between overflow-hidden relative group anim-image-reveal delay-400 tilt-card">
+                    <div class="w-1/2 relative z-10">
+                        <p class="text-sm font-semibold text-muted uppercase tracking-wide mb-2">Faculty</p>
+                        <h3 class="text-3xl font-semibold text-dark mb-4">World-class Mentors.</h3>
+                        <p class="text-muted">Learn from the very best in the industry.</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        class="absolute right-0 top-0 h-full w-1/2 object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPARTMENT CAROUSEL REPLACEMENT (Clean Grid) -->
+    <section class="py-24 bg-surface">
+        <div class="max-w-[980px] mx-auto px-6">
+            <h2 class="text-4xl font-semibold text-center mb-16 anim-text-reveal">Choose your path.</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group cursor-pointer anim-image-reveal delay-100 tilt-card">
+                    <div
+                        class="overflow-hidden rounded-2xl mb-4 shadow-sm hover:shadow-xl transition-shadow duration-300">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475"
+                            class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <p class="text-xs font-semibold text-nexusOrange uppercase mb-1">Technology</p>
+                    <h3 class="text-xl font-semibold text-dark group-hover:text-accent transition-colors">Computer
+                        Science</h3>
+                </div>
+
+                <div class="group cursor-pointer anim-image-reveal delay-200 tilt-card">
+                    <div
+                        class="overflow-hidden rounded-2xl mb-4 shadow-sm hover:shadow-xl transition-shadow duration-300">
+                        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786"
+                            class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <p class="text-xs font-semibold text-nexusOrange uppercase mb-1">Business</p>
+                    <h3 class="text-xl font-semibold text-dark group-hover:text-accent transition-colors">Management
+                    </h3>
+                </div>
+
+                <div class="group cursor-pointer anim-image-reveal delay-300 tilt-card">
+                    <div
+                        class="overflow-hidden rounded-2xl mb-4 shadow-sm hover:shadow-xl transition-shadow duration-300">
+                        <img src="https://images.unsplash.com/photo-1581092334394-7c7e9b0d75b4"
+                            class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <p class="text-xs font-semibold text-nexusOrange uppercase mb-1">Innovation</p>
+                    <h3 class="text-xl font-semibold text-dark group-hover:text-accent transition-colors">Engineering
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface py-20 text-xs text-muted border-t border-gray-200">
+        <div class="max-w-[980px] mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h4 class="text-dark font-semibold mb-3">Shop and Learn</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:underline">Store</a></li>
+                        <li><a href="#" class="hover:underline">Mac</a></li>
+                        <li><a href="#" class="hover:underline">iPad</a></li>
+                        <li><a href="#" class="hover:underline">iPhone</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-dark font-semibold mb-3">Make It Yours</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:underline">Manage Your ID</a></li>
+                        <li><a href="#" class="hover:underline">Account</a></li>
+                        <li><a href="#" class="hover:underline">Choose your Path</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-dark font-semibold mb-3">For Education</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:underline">Nexus and Education</a></li>
+                        <li><a href="#" class="hover:underline">Shop for College</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-dark font-semibold mb-3">About Nexus</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:underline">Newsroom</a></li>
+                        <li><a href="#" class="hover:underline">Leadership</a></li>
+                        <li><a href="#" class="hover:underline">Career Opportunities</a></li>
+                        <li><a href="#" class="hover:underline">Ethics & Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-gray-200">
+                <p class="mb-2">More ways to shop: <a href="#" class="text-accent hover:underline">Find a retailer</a>
+                    near you.</p>
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p>Copyright © 2025 Nexus University. All rights reserved.</p>
+                    <div class="flex space-x-4 mt-2 md:mt-0">
+                        <a href="#" class="hover:underline">Privacy Policy</a>
+                        <span class="text-gray-300">|</span>
+                        <a href="#" class="hover:underline">Terms of Use</a>
+                        <span class="text-gray-300">|</span>
+                        <a href="#" class="hover:underline">Sales and Refunds</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= JS (SCROLL OBSERVER & 3D TILT) ================= -->
+    <script>
+        // 1. SCROLL ANIMATIONS (existing observer)
+        const animatedItems = document.querySelectorAll('.anim-text-reveal, .anim-image-reveal, .stagger-child, .anim-slide-left, .anim-slide-right');
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // if parent is reveal-children, stagger children
+                        const parent = entry.target.closest('.reveal-children');
+                        if (parent) {
+                            Array.from(parent.querySelectorAll('.stagger-child')).forEach((c, i) => {
+                                c.style.transitionDelay = `${i * 90}ms`;
+                                c.classList.add('active');
+                            });
+                        }
+                    }
+                });
+            },
+            { threshold: 0.12 }
+        );
+
+        animatedItems.forEach(el => observer.observe(el));
+
+        // 2. Smooth RAF-driven parallax + pointer tilt
+        (function () {
+            const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            function updateParallax() {
+                parallaxEls.forEach(root => {
+                    const rect = root.getBoundingClientRect();
+                    const depthEl = root.querySelector('.parallax-layer');
+                    const depth = parseFloat(depthEl?.dataset?.depth || 0.12);
+                    // compute visible progress (-1..1)
+                    const viewCenter = rect.top + rect.height * 0.5;
+                    const winCenter = window.innerHeight * 0.5;
+                    const offset = (viewCenter - winCenter) / window.innerHeight;
+                    const translateY = offset * depth * 60; // subtle vertical shift
+                    // apply transform smoothly
+                    if (depthEl) depthEl.style.transform = `translate3d(0, ${translateY}px, 0)`;
+                });
+                ticking = false;
+            }
+
+            function onScroll() {
+                lastScrollY = window.scrollY;
+                if (!ticking) { requestAnimationFrame(updateParallax); ticking = true; }
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            // initial
+            updateParallax();
+
+            // Pointer-based tilt for .tilt-card with requestAnimationFrame smoothing
+            const tiltEls = Array.from(document.querySelectorAll('.tilt-card'));
+            tiltEls.forEach(el => {
+                let rafId = null;
+                let state = { rx: 0, ry: 0, scale: 1 };
+
+                function apply() {
+                    el.style.transform = `perspective(1000px) rotateX(${state.rx}deg) rotateY(${state.ry}deg) scale(${state.scale})`;
+                    rafId = null;
+                }
+
+                function onPointerMove(e) {
+                    const ev = e.touches ? e.touches[0] : e;
+                    const rect = el.getBoundingClientRect();
+                    const px = (ev.clientX - rect.left) / rect.width;
+                    const py = (ev.clientY - rect.top) / rect.height;
+                    const ry = (px - 0.5) * -12;
+                    const rx = (py - 0.5) * 9;
+                    state.rx = rx;
+                    state.ry = ry;
+                    state.scale = 1.015;
+                    if (!rafId) rafId = requestAnimationFrame(apply);
+                    // slight parallax of inner parallax-layer inside the tilt-card
+                    const inner = el.querySelector('.parallax-layer');
+                    if (inner) inner.style.transform = `translate3d(${(px - 0.5) * -10}px, ${(py - 0.5) * -10}px, 0)`;
+                }
+
+                function onPointerLeave() {
+                    state.rx = 0; state.ry = 0; state.scale = 1;
+                    if (!rafId) rafId = requestAnimationFrame(apply);
+                    const inner = el.querySelector('.parallax-layer');
+                    if (inner) inner.style.transform = '';
+                }
+
+                el.addEventListener('mousemove', onPointerMove);
+                el.addEventListener('mouseleave', onPointerLeave);
+                el.addEventListener('touchmove', function (ev) {
+                    if (ev.touches && ev.touches[0]) onPointerMove(ev.touches[0]);
+                }, { passive: true });
+                el.addEventListener('touchend', onPointerLeave);
+            });
+        })();
+
+        // Logo reveal: animate mark then name on first paint/load
+        document.addEventListener('DOMContentLoaded', () => {
+            const logo = document.querySelector('.site-logo');
+            if (!logo) return;
+            // small stagger: mark then name
+            setTimeout(() => logo.classList.add('animate'), 220);
+            // also trigger initial reveals for hero content for a smoother first paint
+            setTimeout(() => {
+                document.querySelectorAll('.anim-text-reveal, .anim-image-reveal, .anim-slide-left, .anim-slide-right').forEach(el => el.classList.add('active'));
+            }, 320);
+        });
+
+        // Splash animation control (plays once, can be skipped). Supports optional MP4 playback if #splashVideo.src is set.
+        (function () {
+            const overlay = document.getElementById('splashOverlay');
+            const title = document.getElementById('splashTitle');
+            const video = document.getElementById('splashVideo');
+            if (!overlay || !title) return;
+
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const text = title.textContent.trim();
+            title.textContent = ''; // we'll create chars
+            // build letter spans
+            const chars = Array.from(text).map(ch => {
+                const span = document.createElement('span');
+                span.className = 'char';
+                span.textContent = ch === ' ' ? '\u00A0' : ch;
+                title.appendChild(span);
+                return span;
+            });
+
+            let played = false;
+            function finish() {
+                overlay.setAttribute('aria-hidden', 'true');
+                overlay.classList.add('hide');
+                // stop and unload video if playing
+                if (video && !video.paused) {
+                    video.pause();
+                    try { video.currentTime = 0; } catch (e) { }
+                    video.removeAttribute('src');
+                    video.load();
+                }
+                // remove overlay element after fade
+                setTimeout(() => { if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay); }, 700);
+                    // notify listeners that splash is finished (useful to chain intro animations)
+                    setTimeout(() => window.dispatchEvent(new Event('splashFinished')), 720);
+            }
+
+            function playLetterReveal() {
+                if (prefersReduced) { finish(); return; }
+                overlay.classList.add('play');
+                const startDelay = 420;
+                chars.forEach((ch, i) => setTimeout(() => ch.classList.add('show'), startDelay + i * 60));
+                const totalDuration = startDelay + chars.length * 60 + 700;
+                setTimeout(finish, totalDuration);
+            }
+
+            function playVideoThenFinish() {
+                if (!video) { playLetterReveal(); return; }
+                const src = video.getAttribute('src') || video.dataset.src || '';
+                if (!src) { playLetterReveal(); return; }
+
+                // set src (if provided in dataset) and play
+                if (!video.getAttribute('src')) video.src = src;
+                video.addEventListener('canplay', () => {
+                    overlay.classList.add('play');
+                    video.play().catch(() => {
+                        // playback blocked (autoplay policies) -> fall back
+                        playLetterReveal();
+                    });
+                }, { once: true });
+
+                // If the video is short, hide overlay when it ends
+                video.addEventListener('ended', () => finish(), { once: true });
+
+                // Fallback: if video errors or cannot play, run letter reveal
+                video.addEventListener('error', () => playLetterReveal(), { once: true });
+
+                // ensure we attempt load
+                video.load();
+            }
+
+            function playSplash() {
+                if (played) return;
+                played = true;
+                // If video has a valid src attribute (user-supplied), prefer to play it.
+                const videoSrc = (video && (video.getAttribute('src') || video.dataset.src)) || '';
+                if (videoSrc) {
+                    // If reduced motion, skip video and reveal instantly
+                    if (prefersReduced) { finish(); return; }
+                    playVideoThenFinish();
+                } else {
+                    playLetterReveal();
+                }
+            }
+
+            function skipSplash() {
+                if (!played) {
+                    chars.forEach(ch => ch.classList.add('show'));
+                    finish();
+                    played = true;
+                } else {
+                    finish();
+                }
+            }
+
+            // Play on window.load (gives better chance for video to be ready)
+            window.addEventListener('load', () => setTimeout(playSplash, prefersReduced ? 0 : 140));
+
+            // allow skipping by click or Escape key
+            overlay.addEventListener('click', (e) => { e.stopPropagation(); skipSplash(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') skipSplash(); });
+
+            // If you want to programmatically set a local file path, set: video.dataset.src = 'file-or-url-path'
+            // Use the provided recording path. If browser blocks file:// playback, host the file and update this to an http(s) URL.
+            if (video && !video.getAttribute('src') && !video.dataset.src) {
+                video.dataset.src = 'file:///C:/Users/CHANAKIYA/AppData/Local/Packages/Microsoft.ScreenSketch_8wekyb3d8bbwe/TempState/Recordings/20251214-0401-42.6322492.mp4';
+            }
+        })();
+
+        // Intro logo animation: plays once after splash finishes (or shortly after load)
+        (function () {
+            let played = false;
+
+            function playIntroLogo() {
+                if (played) return; played = true;
+                const existing = document.getElementById('introLogoOverlay');
+                if (existing) return;
+
+                const ov = document.createElement('div');
+                ov.id = 'introLogoOverlay';
+                ov.className = 'intro-logo-overlay';
+
+                const inner = document.createElement('div');
+                inner.className = 'intro-logo';
+                inner.setAttribute('aria-hidden', 'true');
+
+                // small svg mark + name
+                inner.innerHTML = `
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2L1 21h22L12 2zm0 3.516L20.297 19H3.703L12 5.516z" />
+                    </svg>
+                    <div style="font-weight:600; font-size:18px; color: #1d1d1f;">Nexus University</div>
+                `;
+
+                ov.appendChild(inner);
+                document.body.appendChild(ov);
+
+                // force reflow then play
+                void inner.offsetWidth;
+                inner.classList.add('play');
+
+                // cleanup after animation
+                inner.addEventListener('animationend', () => {
+                    if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+                    // a subtle pulse to the navbar logo to indicate transition complete
+                    const topLogo = document.querySelector('.site-logo');
+                    if (topLogo) {
+                        topLogo.classList.add('animate');
+                        setTimeout(() => topLogo.classList.remove('animate'), 900);
+                    }
+                }, { once: true });
+            }
+
+            // play after the splash finishes
+            window.addEventListener('splashFinished', () => setTimeout(playIntroLogo, 180));
+
+            // fallback: if no splash (or user disabled), play shortly after load
+            window.addEventListener('load', () => setTimeout(() => { if (!played) playIntroLogo(); }, 420));
+        })();
+    </script>
+</body>
+
+</html>

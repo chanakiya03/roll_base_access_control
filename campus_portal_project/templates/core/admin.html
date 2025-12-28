@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus - Admin Dashboard</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Tailwind Theme -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            surface: '#f5f5f7',
+            dark: '#1d1d1f',
+            accent: '#0066cc',
+            muted: '#86868b',
+            white: '#ffffff',
+            success: '#34c759',
+            danger: '#ff3b30',
+          },
+          boxShadow: {
+            'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Styles */
+    body {
+      background-color: #f5f5f7;
+      color: #1d1d1f;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Background Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.6;
+      z-index: -1;
+      animation: floatOrb 20s infinite ease-in-out;
+    }
+
+    .orb-1 {
+      top: -10%;
+      left: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #a1c4fd 0%, #c2e9fb 100%);
+    }
+
+    .orb-2 {
+      bottom: -10%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #fbc2eb 0%, #a6c1ee 100%);
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      50% {
+        transform: translate(30px, 50px);
+      }
+    }
+
+    /* Glassmorphism Classes */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+      border-radius: 20px;
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(31, 38, 135, 0.12);
+    }
+
+    /* Button Shine */
+    .btn-primary {
+      background: #0071e3;
+      color: white;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: #0077ed;
+      transform: scale(1.02);
+      box-shadow: 0 5px 15px rgba(0, 113, 227, 0.3);
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .btn-primary:hover::after {
+      left: 100%;
+    }
+
+    .btn-danger {
+      background: #ff3b30;
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    .btn-danger:hover {
+      background: #ff453a;
+      transform: scale(1.05);
+    }
+
+    /* Inputs */
+    input,
+    select {
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      transition: all 0.3s;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      background: white;
+      border-color: #0066cc;
+      box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
+    }
+
+    /* Animations */
+    .anim-fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Table Header */
+    th {
+      font-weight: 600;
+      color: #86868b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    td {
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      color: #1d1d1f;
+      font-size: 0.9rem;
+    }
+
+    tr:last-child td {
+      border: none;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .3);
+      backdrop-filter: blur(5px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(20px);
+      padding: 2rem;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 400px;
+      transform: scale(0.95);
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .modal-overlay.show .modal-content {
+      transform: scale(1);
+    }
+  </style>
+</head>
+
+<body class="p-6 md:p-10">
+
+  <!-- Ambient Background -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="dashboard-container max-w-7xl mx-auto">
+
+    <!-- Header -->
+    <header class="flex justify-between items-center mb-12 anim-fade-up">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-semibold text-dark tracking-tight">Nexus Admin.</h1>
+        <h2 class="text-muted text-lg mt-1 font-medium">{{ request.user.name }}</h2>
+      </div>
+      <button onclick="logout()"
+        class="btn-primary bg-dark text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-lg hover:bg-gray-800">
+        Sign Out
+      </button>
+    </header>
+
+    <main id="main-dashboard-content">
+
+      <!-- Notifications Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+
+        <!-- Notifications Widget -->
+        <div class="glass-card p-6 anim-fade-up" style="animation-delay: 0.1s;">
+          <h3 class="text-xl font-semibold text-dark mb-4">Latest Updates</h3>
+          <div class="h-64 overflow-y-auto pr-2 custom-scrollbar">
+            <ul id="notificationsList" class="space-y-3">
+              {% for note in notifications %}
+              <li class="p-3 bg-white/50 rounded-xl text-sm text-dark">{{ note.message }}</li>
+              {% empty %}
+              <li class="p-3 text-muted text-sm text-center italic">No new notifications</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Add New User Form -->
+        <div class="glass-card p-6 lg:col-span-2 anim-fade-up" style="animation-delay: 0.2s;">
+          <h3 class="text-xl font-semibold text-dark mb-4">Add User</h3>
+          <form id="addUserForm" onsubmit="addUser(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="text" id="newName" placeholder="Full Name" class="w-full px-4 py-3 text-sm" required>
+            <input type="email" id="newEmail" placeholder="Email Address" class="w-full px-4 py-3 text-sm" required>
+            <input type="text" id="newPhone" placeholder="Phone Number" class="w-full px-4 py-3 text-sm">
+            <input type="password" id="newPassword" placeholder="Default Password" class="w-full px-4 py-3 text-sm"
+              required>
+            <select id="newUserType" class="w-full px-4 py-3 text-sm text-muted">
+              <option value="student">Student</option>
+              <option value="staff">Staff</option>
+              <option value="hod">HOD</option>
+              <option value="admin">Admin</option>
+            </select>
+            <div id="newSubjects" class="md:col-span-2 grid grid-cols-5 gap-2 mt-2 hidden">
+              <label class="text-xs text-muted col-span-5">Assign Subjects (visible for Staff)</label>
+              <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" value="tamil">Tamil</label>
+              <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" value="english">English</label>
+              <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" value="maths">Maths</label>
+              <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" value="science">Science</label>
+              <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" value="social">Social</label>
+            </div>
+            <div class="md:col-span-2 mt-2">
+              <button type="submit"
+                class="w-full md:w-auto btn-primary bg-accent text-white px-8 py-3 rounded-full text-sm font-medium shadow-md">
+                Create User Account
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Manage Users Table -->
+      <div class="glass-card p-8 anim-fade-up" style="animation-delay: 0.3s;">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-xl font-semibold text-dark">User Management</h3>
+          <div id="statusMessage" class="hidden text-sm font-medium px-4 py-2 rounded-full"></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full" id="usersTable">
+            <thead>
+              <tr>
+                <th class="text-left pl-4">Register ID</th>
+                <th class="text-left">Name</th>
+                <th class="text-left">Email</th>
+                <th class="text-left">Phone</th>
+                <th class="text-left">Role</th>
+                <th class="text-left">Subjects</th>
+                <th class="text-right pr-4">Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal-overlay">
+      <div class="modal-content text-center">
+        <div class="mb-4 text-accent text-4xl">
+          <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <h3 id="modalTitle" class="text-xl font-bold text-dark mb-2"></h3>
+        <p id="modalMsg" class="text-muted mb-8 text-sm leading-relaxed"></p>
+        <div id="modalBtns" class="flex justify-center gap-3"></div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+
+    <script>
+      function getCSRF() {
+        return document.cookie.split('; ').find(row => row.startsWith('csrftoken='))?.split('=')[1];
+      }
+
+      function showStatus(msg, type) {
+        const box = document.getElementById('statusMessage');
+        box.textContent = msg;
+        box.className = `text-sm font-medium px-4 py-2 rounded-full transition-all duration-300 ${type === 'success' ? 'bg-green-100 text-success' :
+          type === 'error' ? 'bg-red-100 text-danger' :
+            'bg-gray-100 text-dark'
+          }`;
+        box.classList.remove('hidden');
+        setTimeout(() => box.classList.add('hidden'), 3000);
+      }
+
+      // ================== Fetch Users ==================
+      async function fetchUsers() {
+        const res = await fetch('/core/admin/users/');
+        const data = await res.json();
+        const tbody = document.querySelector('#usersTable tbody');
+        tbody.innerHTML = '';
+        data.users.forEach(u => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-white/40 transition-colors';
+          tr.innerHTML = `
+        <td class="pl-4 py-3 text-muted text-xs font-mono">${u.register_id}</td>
+        <td class="py-3"><input id="n${u.id}" value="${u.name}" class="bg-transparent border-none hover:bg-white/50 focus:bg-white px-2 py-1 rounded w-full text-sm font-medium text-dark"></td>
+        <td class="py-3"><input id="e${u.id}" value="${u.email}" class="bg-transparent border-none hover:bg-white/50 focus:bg-white px-2 py-1 rounded w-full text-sm text-muted"></td>
+        <td class="py-3"><input id="p${u.id}" value="${u.phone || ''}" class="bg-transparent border-none hover:bg-white/50 focus:bg-white px-2 py-1 rounded w-full text-sm text-muted"></td>
+        <td class="py-3">
+            <select id="t${u.id}" class="bg-transparent border-none hover:bg-white/50 focus:bg-white px-2 py-1 rounded w-full text-xs uppercase font-bold tracking-wider text-accent cursor-pointer">
+                <option value="student" ${u.user_type == 'student' ? 'selected' : ''}>Student</option>
+                <option value="staff" ${u.user_type == 'staff' ? 'selected' : ''}>Staff</option>
+                <option value="hod" ${u.user_type == 'hod' ? 'selected' : ''}>HOD</option>
+                <option value="admin" ${u.user_type == 'admin' ? 'selected' : ''}>Admin</option>
+            </select>
+        </td>
+        <td class="py-3 text-sm text-dark" id="subs${u.id}">${(u.subjects && u.subjects.length) ? u.subjects.join(', ') : '-'}</td>
+        <td class="pr-4 py-3 text-right space-x-2">
+            <button onclick="updateUser(${u.id})" class="text-accent hover:text-blue-700 text-xs font-semibold px-2 py-1 rounded hover:bg-blue-50 transition">Save</button>
+            ${u.user_type === 'staff' ? `<button onclick="editUserSubjects(${u.id}, ${JSON.stringify(u.subjects || [])})" class="text-sm text-muted px-2 py-1 rounded hover:bg-gray-50 transition">Edit Subjects</button>` : ''}
+            <button onclick="confirmDelete(${u.id})" class="text-danger hover:text-red-700 text-xs font-semibold px-2 py-1 rounded hover:bg-red-50 transition">Delete</button>
+        </td>`;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // ================== Update User ==================
+      async function updateUser(id) {
+        const name = document.getElementById(`n${id}`).value;
+        const email = document.getElementById(`e${id}`).value;
+        const phone = document.getElementById(`p${id}`).value;
+        const user_type = document.getElementById(`t${id}`).value;
+        try {
+          const res = await fetch('/core/admin/users/update/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCSRF() },
+            body: JSON.stringify({ id, name, email, phone, user_type })
+          });
+          if (res.ok) { showStatus('User updated successfully', 'success'); fetchUsers(); }
+          else { showStatus('Update failed', 'error'); }
+        } catch (err) { showStatus('Network error', 'error'); }
+      }
+
+      // Prompt to edit subjects for a staff user and save via update endpoint
+      async function editUserSubjects(id, currentSubjects) {
+        const current = Array.isArray(currentSubjects) ? currentSubjects.join(', ') : '';
+        const input = prompt('Edit subjects (comma separated):', current);
+        if (input === null) return; // cancelled
+        const subjects = input.split(',').map(s => s.trim()).filter(Boolean);
+        try {
+          const res = await fetch('/core/admin/users/update/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCSRF() },
+            body: JSON.stringify({ id, subjects })
+          });
+          if (res.ok) {
+            showStatus('Subjects updated', 'success');
+            fetchUsers();
+          } else {
+            showStatus('Failed to update subjects', 'error');
+          }
+        } catch (err) { showStatus('Network error', 'error'); }
+      }
+
+      // ================== Delete User ==================
+      function confirmDelete(id) {
+        const modal = document.getElementById('modal');
+        modal.classList.add('show');
+        document.getElementById('modalTitle').textContent = 'Delete User?';
+        document.getElementById('modalMsg').textContent = 'This action cannot be undone. This user will be permanently removed from the database.';
+        document.getElementById('modalBtns').innerHTML = `
+    <button class="bg-gray-200 text-dark px-6 py-2 rounded-full text-sm font-semibold hover:bg-gray-300 transition" onclick="document.getElementById('modal').classList.remove('show')">Cancel</button>
+    <button class="bg-danger text-white px-6 py-2 rounded-full text-sm font-semibold hover:bg-red-600 transition shadow-lg shadow-red-500/30" onclick="deleteUser(${id})">Delete User</button>`;
+      }
+
+      async function deleteUser(id) {
+        try {
+          await fetch('/core/admin/users/delete/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCSRF() },
+            body: JSON.stringify({ id })
+          });
+          document.getElementById('modal').classList.remove('show');
+          showStatus('User has been deleted', 'success');
+          fetchUsers();
+        } catch (err) { showStatus('Deletion failed', 'error'); }
+      }
+
+      // ================== Add User ==================
+      async function addUser(e) {
+        e.preventDefault();
+        const name = document.getElementById('newName').value;
+        const email = document.getElementById('newEmail').value;
+        const phone = document.getElementById('newPhone').value;
+        const password = document.getElementById('newPassword').value;
+        const user_type = document.getElementById('newUserType').value;
+        const subjects = Array.from(document.querySelectorAll('#newSubjects input[type=checkbox]:checked')).map(i=>i.value);
+
+        try {
+          const res = await fetch('/core/admin/users/create/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCSRF() },
+            body: JSON.stringify({ name, email, phone, password, user_type, subjects })
+          });
+          const data = await res.json();
+          if (res.ok) {
+            showStatus('New user created', 'success');
+            fetchUsers();
+            fetchNotifications();
+            e.target.reset();
+          } else { showStatus(data.error || 'Failed to create user', 'error'); }
+        } catch (err) { showStatus('Network error', 'error'); }
+      }
+
+      // ================== Fetch Notifications ==================
+      async function fetchNotifications() {
+        const res = await fetch('/core/admin/notifications/');
+        const data = await res.json();
+        const list = document.getElementById('notificationsList');
+        list.innerHTML = '';
+        if (data.notifications.length) {
+          data.notifications.forEach(n => {
+            const li = document.createElement('li');
+            li.className = 'p-3 bg-white/50 rounded-xl text-sm text-dark border border-white/40 mb-2';
+            li.textContent = n.message;
+            list.appendChild(li);
+          });
+        } else {
+          list.innerHTML = '<li class="p-3 text-muted text-sm text-center italic">No new notifications</li>';
+        }
+      }
+
+      // ================== Logout ==================
+      async function logout() {
+        document.body.innerHTML =
+          "<div class='h-screen flex items-center justify-center text-muted font-medium bg-[#f5f5f7]'>Signing out...</div>";
+        setTimeout(() => window.location.href = '/accounts/logout-page/', 800);
+      }
+
+      // Show/hide subject checkboxes for Add User form when user type is 'staff'
+      function toggleNewSubjects() {
+        const sel = document.getElementById('newUserType');
+        const block = document.getElementById('newSubjects');
+        if (!sel || !block) return;
+        if (sel.value === 'staff') {
+          block.classList.remove('hidden');
+          // auto-check all subjects for staff by default
+          block.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = true);
+        } else {
+          block.classList.add('hidden');
+          block.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = false);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        fetchUsers();
+        fetchNotifications();
+        // wire up user-type change for Add User form
+        const newType = document.getElementById('newUserType');
+        if (newType) {
+          newType.addEventListener('change', toggleNewSubjects);
+          toggleNewSubjects();
+        }
+      });
+
+      // Load table and notifications on page load
+      document.addEventListener('DOMContentLoaded', () => {
+        fetchUsers();
+        fetchNotifications();
+      });
+    </script>
+  </div>
+</body>
+
+</html>

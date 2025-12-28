@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admissions — Nexus University</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:Inter, sans-serif;background:#f5f5f7;color:#1d1d1f}
+
+    /* reveal and image styles */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms ease, transform 700ms ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    .img-card { overflow: hidden; border-radius: 12px; }
+    .img-card img { display:block; width:100%; height:100%; object-fit:cover; transform: scale(1.03); transition: transform 700ms cubic-bezier(.2,.9,.25,1); }
+    .img-card:hover img { transform: scale(1.08); }
+
+    @keyframes floatY { 0%{ transform: translateY(0);} 50%{ transform: translateY(-10px);} 100%{ transform: translateY(0);} }
+    .float-slow { animation: floatY 9s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen p-8">
+  <header class="max-w-5xl mx-auto mb-8">
+    <a href="/" class="text-2xl font-semibold">Nexus University</a>
+  </header>
+
+  <main class="max-w-6xl mx-auto bg-white rounded-2xl p-8 shadow">
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1 class="text-4xl font-bold mb-4 reveal">Admissions</h1>
+        <p class="mb-4 text-lg text-muted reveal">Admissions at Nexus University are designed to identify passionate learners. We accept applications twice a year for undergraduate and postgraduate programs.</p>
+
+        <h2 class="text-2xl font-semibold mt-6 mb-2 reveal">How to Apply</h2>
+        <ol class="list-decimal pl-6 text-muted reveal">
+          <li>Review program requirements</li>
+          <li>Complete the online application</li>
+          <li>Submit transcripts and test scores</li>
+          <li>Attend interview (if required)</li>
+        </ol>
+
+        <p class="mt-6 reveal">Start your application at <a href="/accounts/signup/" class="text-accent underline">Apply</a>.</p>
+      </div>
+
+      <div class="reveal img-card float-slow h-72">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1400&q=80" alt="Admissions" class="h-full w-full rounded-lg shadow-lg">
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h3 class="text-2xl font-semibold mb-4 reveal">Admissions Gallery</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="reveal img-card h-40">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" alt="Campus tour">
+        </div>
+        <div class="reveal img-card h-40">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Orientation">
+        </div>
+        <div class="reveal img-card h-40">
+          <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80" alt="Graduation">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // simple reveal observer and small hero tilt
+    function revealInit() {
+      const els = document.querySelectorAll('.reveal');
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('active'); obs.unobserve(e.target); } });
+      },{threshold:0.12});
+      els.forEach(el=>obs.observe(el));
+    }
+
+    function heroTilt() {
+      const imgCard = document.querySelector('.img-card.float-slow');
+      if(!imgCard) return;
+      imgCard.addEventListener('mousemove', (ev)=>{
+        const r = imgCard.getBoundingClientRect();
+        const px = (ev.clientX - r.left)/r.width - 0.5;
+        const py = (ev.clientY - r.top)/r.height - 0.5;
+        imgCard.style.transform = `perspective(900px) rotateX(${ -py*6 }deg) rotateY(${ px*6 }deg)`;
+      });
+      imgCard.addEventListener('mouseleave', ()=>{ imgCard.style.transform = ''; });
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=>{ revealInit(); heroTilt(); });
+  </script>
+</body>
+</html>

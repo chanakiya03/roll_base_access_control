@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus University | Student</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            surface: '#f5f5f7',
+            dark: '#1d1d1f',
+            accent: '#0066cc',
+            muted: '#86868b',
+            white: '#ffffff',
+            success: '#34c759', // Apple Green
+            warning: '#ff9500', // Apple Orange
+            danger: '#ff3b30',  // Apple Red
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f5f5f7;
+      color: #1d1d1f;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Navbar Glassmorphism */
+    .nav-glass {
+      background: rgba(251, 251, 253, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    /* Animations */
+    /* 3D Cinematic Entrance */
+    .anim-fade-up {
+      opacity: 0;
+      transform: translateY(40px) scale(0.95) rotateX(10deg);
+      filter: blur(10px);
+      transition:
+        opacity 0.8s ease-out,
+        transform 0.8s cubic-bezier(0.19, 1, 0.22, 1),
+        filter 0.8s ease-out;
+      will-change: transform, opacity, filter;
+    }
+
+    .anim-fade-up.active {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotateX(0);
+      filter: blur(0);
+    }
+
+    .delay-100 {
+      transition-delay: 0.1s;
+    }
+
+    .delay-200 {
+      transition-delay: 0.2s;
+    }
+
+    .delay-300 {
+      transition-delay: 0.3s;
+    }
+
+    /* 3D Tilt */
+    .tilt-card {
+      transition: transform 0.1s ease-out;
+      will-change: transform;
+      transform-style: preserve-3d;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border-radius: 24px;
+      background: white;
+    }
+
+    /* Button Styles */
+    .btn-primary {
+      background: #0071e3;
+      color: white;
+      border-radius: 980px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary:hover {
+      background: #0077ed;
+      transform: scale(1.02);
+      box-shadow: 0 5px 15px rgba(0, 113, 227, 0.4);
+    }
+
+    /* Button Shine Effect */
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .btn-primary:hover::after {
+      left: 100%;
+    }
+
+    /* Link Underline Animation */
+    .link-underline {
+      position: relative;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .link-underline::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      transform: scaleX(0);
+      height: 1px;
+      bottom: 0;
+      left: 0;
+      background-color: #0066cc;
+      /* Accent color */
+      transform-origin: bottom right;
+      transition: transform 0.25s ease-out;
+    }
+
+    .link-underline:hover::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+
+    /* Table Styles */
+    .custom-table th {
+      font-weight: 500;
+      color: #86868b;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .custom-table td {
+      padding-top: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #f5f5f7;
+      font-weight: 500;
+    }
+
+    .custom-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 3D Moving Perspective Grid Background */
+    .grid-bg-container {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      z-index: -1;
+      perspective: 600px;
+    }
+
+    .grid-bg {
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background-image:
+        linear-gradient(rgba(0, 102, 204, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 102, 204, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      transform: rotateX(45deg);
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% {
+        transform: rotateX(45deg) translateY(0);
+      }
+
+      100% {
+        transform: rotateX(45deg) translateY(50px);
+      }
+    }
+
+    /* 3D FLIP CARD */
+    .flip-container {
+      perspective: 1000px;
+      background: transparent;
+    }
+
+    .flip-container:hover .flipper {
+      transform: rotateY(180deg);
+    }
+
+    .flipper {
+      transition: 0.6s;
+      transform-style: preserve-3d;
+      position: relative;
+      height: 100%;
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .front,
+    .back {
+      backface-visibility: hidden;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      padding: 2rem;
+      background: white;
+    }
+
+    .front {
+      z-index: 2;
+      transform: rotateY(0deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .back {
+      transform: rotateY(180deg);
+      background: #f0f8ff;
+      /* Light accent bg */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: inset 0 0 20px rgba(0, 102, 204, 0.1);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen pb-20 relative">
+
+  <!-- 3D Background -->
+  <div class="grid-bg-container">
+    <div class="grid-bg"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="fixed top-0 w-full z-50 nav-glass transition-all duration-300">
+    <div class="max-w-[980px] mx-auto flex justify-between items-center h-14 px-6 lg:px-0">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-dark" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2L1 21h22L12 2zm0 3.516L20.297 19H3.703L12 5.516z" />
+        </svg>
+        <span class="font-semibold tracking-tight text-dark">Nexus Student</span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span class="text-xs text-muted font-medium hidden sm:block">{{ request.user.name }}</span>
+        <button onclick="logout()" class="text-xs font-medium text-accent hover:underline">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-dashboard-content" class="max-w-[980px] mx-auto px-6 pt-32">
+
+    <!-- WELCOME -->
+    <div class="mb-12 anim-fade-up">
+      <h1 class="text-4xl font-semibold text-dark mb-2">Dashboard.</h1>
+      <p class="text-xl text-muted font-normal">Your academic overview.</p>
+    </div>
+
+    <!-- METRICS GRID (FLIPPABLE) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+
+      <!-- FLIP CARD 1: GPA -->
+      <div class="flip-container h-48 anim-fade-up delay-100">
+        <div class="flipper">
+          <div class="front">
+            <div>
+              <p class="text-xs font-semibold text-muted uppercase tracking-wide">GPA</p>
+              <h2 id="student-gpa" class="text-4xl font-semibold text-dark mt-2">--</h2>
+            </div>
+            <div class="text-xs text-success font-medium bg-success/10 py-1 px-3 rounded-full w-fit">
+              +0.2 from last sem
+            </div>
+          </div>
+          <div class="back">
+            <h3 class="text-lg font-bold text-dark">Top 5%</h3>
+            <p class="text-xs text-muted mt-2">Ranked 12th in class</p>
+            <div class="mt-4 w-12 h-1 bg-success rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLIP CARD 2: ATTENDANCE -->
+      <div class="flip-container h-48 anim-fade-up delay-200">
+        <div class="flipper">
+          <div class="front">
+            <div>
+              <p class="text-xs font-semibold text-muted uppercase tracking-wide">Attendance</p>
+              <h2 class="text-4xl font-semibold text-dark mt-2">92%</h2>
+            </div>
+            <div class="w-full bg-gray-100 rounded-full h-1.5 mt-4">
+              <div class="bg-accent h-1.5 rounded-full" style="width: 92%"></div>
+            </div>
+          </div>
+          <div class="back">
+            <h3 class="text-lg font-bold text-dark">Excellent</h3>
+            <p class="text-xs text-muted mt-2">You missed 2 classes.</p>
+            <button class="mt-4 text-xs text-accent underline">View History</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLIP CARD 3: NEXT CLASS -->
+      <div class="flip-container h-48 anim-fade-up delay-300">
+        <div class="flipper">
+          <div class="front">
+            <div>
+              <p class="text-xs font-semibold text-muted uppercase tracking-wide">Next Class</p>
+              <h2 class="text-2xl font-semibold text-dark mt-2">Data Structures</h2>
+              <p class="text-sm text-muted mt-1">Room 304 • 10:00 AM</p>
+            </div>
+            <button class="text-xs text-accent font-medium text-left link-underline">View Schedule ></button>
+          </div>
+          <div class="back">
+            <h3 class="text-lg font-bold text-dark">Prof. Alan</h3>
+            <p class="text-xs text-muted mt-2">Topic: Binary Trees</p>
+            <button class="mt-4 bg-dark text-white text-xs px-3 py-1 rounded-full">Join Online</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT SPLIT -->
+    <!-- Grades Table -->
+    <div class="lg:col-span-2 tilt-card p-8 anim-fade-up delay-200 bg-white">
+      <div class="flex justify-between items-center mb-8 transform-style-3d">
+        <h3 class="text-xl font-semibold translate-z-10">Academic Performance</h3>
+      </div>
+
+      <table class="w-full text-left custom-table translate-z-10 relative z-10">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Score</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="marks-table-body">
+          <!-- Dynamic Content -->
+          <tr>
+            <td colspan="3" class="text-center text-muted">Loading marks...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Sidebar / Notifications -->
+    <div class="flex flex-col gap-6">
+      <div class="tilt-card p-8 anim-fade-up delay-300 bg-black text-white">
+        <div class="transform-style-3d">
+          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-4 translate-z-10">Student Profile
+          </p>
+          <h3 class="text-2xl font-semibold mb-2 translate-z-20" id="student-name">Loading...</h3>
+          <p class="text-sm text-gray-400 mb-6 leading-relaxed translate-z-10" id="student-email">...</p>
+        </div>
+      </div>
+    </div>
+    </div>
+
+  </main>
+
+  <script>
+    // 1. SCROLL ANIMATIONS
+    const animatedItems = document.querySelectorAll('.anim-fade-up');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    animatedItems.forEach(el => observer.observe(el));
+
+    // FETCH STUDENT DATA
+    async function fetchStudentData() {
+      try {
+        const response = await fetch('/core/api/student/profile/');
+        if (!response.ok) throw new Error("Failed to fetch data");
+
+        const data = await response.json();
+
+        // Update Profile Info
+        document.getElementById('student-name').innerText = data.name;
+        document.getElementById('student-email').innerText = data.email;
+
+        // Update GPA
+        document.getElementById('student-gpa').innerText = data.gpa;
+
+        // Update Marks Table
+        const marks = data.marks;
+        const tbody = document.getElementById('marks-table-body');
+        tbody.innerHTML = '';
+
+        const subjects = ['tamil', 'english', 'maths', 'science', 'social'];
+
+        subjects.forEach(sub => {
+          const score = marks[sub];
+          const statusClass = score >= 40 ? 'text-success' : 'text-danger';
+          const statusText = score >= 40 ? 'Pass' : 'Fail';
+
+          const row = `
+            <tr>
+              <td class="capitalize">${sub}</td>
+              <td>${score}</td>
+              <td class="${statusClass} font-semibold">${statusText}</td>
+            </tr>
+          `;
+          tbody.innerHTML += row;
+        });
+
+      } catch (error) {
+        console.error("Error:", error);
+      }
+    }
+
+    // Load data on page load
+    fetchStudentData();
+
+    // 2. 3D Tilt Logic Removed (Replaced by CSS Flip)
+    // Only keeping generic tilt for sidebar if needed, but currently flip is primary.
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const xCenter = rect.width / 2;
+        const yCenter = rect.height / 2;
+
+        const rotateX = ((y - yCenter) / yCenter) * -3;
+        const rotateY = ((x - xCenter) / xCenter) * 3;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transition = 'transform 0.5s ease-out';
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+        setTimeout(() => { card.style.transition = ''; }, 500);
+      });
+
+      card.addEventListener('mouseenter', () => {
+        card.style.transition = 'transform 0.1s ease-out';
+      });
+    });
+
+    // LOGOUT LOGIC (Preserved)
+    async function logout() {
+      const mainContent = document.getElementById('main-dashboard-content');
+      mainContent.innerHTML = `
+        <div class="text-center p-20 min-h-screen">
+          <p class="text-muted mb-4 animate-pulse">Logging out...</p>
+        </div>`;
+      setTimeout(() => window.location.href = '/accounts/logout-page/', 800);
+    }
+
+    function getCookie(name) {
+      let cookieValue = null;
+      if (document.cookie) {
+        document.cookie.split(';').forEach(c => {
+          c = c.trim();
+          if (c.startsWith(name + '=')) {
+            cookieValue = decodeURIComponent(c.slice(name.length + 1));
+          }
+        });
+      }
+      return cookieValue;
+    }
+  </script>
+
+</body>
+
+</html>
